@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programador Semanal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header text-center">
+            <h1 class="mb-3">Programación Semanal CAD-SDP</h1>
+            <p class="lead">Organiza las asignaciones de personal por horarios</p>
+        </div>
+
+        <div class="instructions">
+            <h5>Instrucciones:</h5>
+            <p>1. Haz clic en cualquier celda de asignación para editar el personal.</p>
+            <p>2. Escribe los nombres separados por comas (ej: Stefany, Cristian).</p>
+            <p>3. Usa el botón "Descargar PDF" para guardar o imprimir tu programación.</p>
+        </div>
+
+        <div class="schedule-table">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Horario</th>
+                        <th scope="col">Lunes</th>
+                        <th scope="col">Martes</th>
+                        <th scope="col">Miércoles</th>
+                        <th scope="col">Jueves</th>
+                        <th scope="col">Viernes</th>
+                        <th scope="col">Sábado</th>
+                       
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time-cell">7:00 - 9:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="7-9">Stefany, Cristian</td>
+                        <td class="assignment-cell" data-day="martes" data-time="7-9"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="7-9"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="7-9"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="7-9"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="7-9"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">9:00 - 11:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="9-11">Viviana, Luz</td>
+                        <td class="assignment-cell" data-day="martes" data-time="9-11"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="9-11"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="9-11"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="9-11"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="9-11"></td>
+                        <td class="assignment-cell" data-day="domingo" data-time="9-11"></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">11:00 - 13:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="11-13">Victor, Victor</td>
+                        <td class="assignment-cell" data-day="martes" data-time="11-13"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="11-13"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="11-13"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="11-13"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="11-13"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">13:00 - 14:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="13-14">Stefany, Stefany</td>
+                        <td class="assignment-cell" data-day="martes" data-time="13-14"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="13-14"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="13-14"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="13-14"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="13-14"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">14:00 - 15:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="14-15">Luz, Victor</td>
+                        <td class="assignment-cell" data-day="martes" data-time="14-15"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="14-15"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="14-15"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="14-15"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="14-15"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">15:00 - 16:20</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="15-16:20">Viviana, Cristian</td>
+                        <td class="assignment-cell" data-day="martes" data-time="15-16:20"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="15-16:20"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="15-16:20"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="15-16:20"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="15-16:20"></td>
+                        <td class="assignment-cell" data-day="domingo" data-time="15-16:20"></td>
+                    </tr>
+                    <tr class="break-row">
+                        <td colspan="8">BREAK</td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">8:40</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="8:40"></td>
+                        <td class="assignment-cell" data-day="martes" data-time="8:40"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="8:40"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="8:40"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="8:40"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="8:40"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">9:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="9:00">Viviana, Luz</td>
+                        <td class="assignment-cell" data-day="martes" data-time="9:00"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="9:00"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="9:00"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="9:00"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="9:00"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">9:20</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="9:20">Cristian, Stefany</td>
+                        <td class="assignment-cell" data-day="martes" data-time="9:20"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="9:20"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="9:20"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="9:20"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="9:20"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">9:40</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="9:40">Victor</td>
+                        <td class="assignment-cell" data-day="martes" data-time="9:40"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="9:40"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="9:40"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="9:40"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="9:40"></td>
+                        
+                    </tr>
+                    <tr class="lunch-row">
+                        <td colspan="8">ALMUERZO</td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">12:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="12:00">Stefany, Viviana, Cristian</td>
+                        <td class="assignment-cell" data-day="martes" data-time="12:00"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="12:00"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="12:00"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="12:00"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="12:00"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">13:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="13:00">Victor, Luz</td>
+                        <td class="assignment-cell" data-day="martes" data-time="13:00"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="13:00"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="13:00"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="13:00"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="13:00"></td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="time-cell">14:00</td>
+                        <td class="assignment-cell" data-day="lunes" data-time="14:00"></td>
+                        <td class="assignment-cell" data-day="martes" data-time="14:00"></td>
+                        <td class="assignment-cell" data-day="miercoles" data-time="14:00"></td>
+                        <td class="assignment-cell" data-day="jueves" data-time="14:00"></td>
+                        <td class="assignment-cell" data-day="viernes" data-time="14:00"></td>
+                        <td class="assignment-cell" data-day="sabado" data-time="14:00"></td>
+                        
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mb-4">
+            <button id="downloadBtn" class="btn-download">
+                <i class="bi bi-download"></i> Descargar PDF
+            </button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="assignmentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Asignación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalTimeInfo" class="fw-bold"></p>
+                    <div class="mb-3">
+                        <label for="staffInput" class="form-label">Personal (separado por comas):</label>
+                        <textarea class="form-control" id="staffInput" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="saveAssignment">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
